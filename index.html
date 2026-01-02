@@ -1,0 +1,119 @@
+import React, { useState } from 'react';
+import { Github, Linkedin, Mail, Award, ExternalLink, Camera, FileCheck } from 'lucide-react';
+
+const Portfolio = () => {
+  // Data derived from resume
+  const projects = [
+    {
+      title: "Smart Transformer IoT",
+      role: "Team Leader", [cite: 18]
+      tech: "Blynk IoT, Sensors", [cite: 19]
+      desc: "Designed to detect severed power lines in rural areas to prevent electrocution.", [cite: 20, 21]
+      impact: "Sends real-time mobile notifications to linemen for immediate safety action.", [cite: 21]
+      image: "transformer_project.jpg" // Add your photo here
+    },
+    {
+      title: "Elderly Care Fall Detection",
+      role: "Team Leader", [cite: 22]
+      tech: "Embedded C, ESP8266, MPU6050", [cite: 23, 24]
+      desc: "Real-time fall detection using motion sensing and vital monitoring (MAX30102).", [cite: 24]
+      impact: "Integrated fall detection algorithms with IoT data transmission.", [cite: 25]
+      image: "fall_detection_project.jpg" // Add your photo here
+    }
+  ];
+
+  const certifications = [
+    "PCB Designing and Fabrication", [cite: 33]
+    "Digital Circuits & Communication", [cite: 34]
+    "Embedded Systems", [cite: 35]
+    "VLSI" [cite: 36]
+  ];
+
+  return (
+    <div className="min-h-screen bg-slate-950 text-slate-100 font-sans">
+      {/* Navigation */}
+      <nav className="p-6 flex justify-between items-center max-w-6xl mx-auto">
+        <h1 className="text-xl font-bold tracking-tighter text-blue-500">SUJITHA.</h1>
+        <div className="flex gap-6">
+          <a href="#projects" className="hover:text-blue-400 transition">Projects</a>
+          <a href="#certs" className="hover:text-blue-400 transition">Certificates</a>
+          <a href="#contact" className="hover:text-blue-400 transition">Contact</a>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <header className="py-24 px-6 max-w-4xl mx-auto text-center">
+        <h2 className="text-5xl md:text-7xl font-extrabold mb-6 bg-gradient-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent">
+          Building the Future of IoT.
+        </h2>
+        <p className="text-lg text-slate-400 mb-8 max-w-2xl mx-auto">
+          ECE Student at KKR & KSR Institute[cite: 8]. Specialized in Embedded Systems and hardware design[cite: 5, 6]. 
+          Winner of Innovation Idea at SSIT Solutions[cite: 52].
+        </p>
+        <div className="flex justify-center gap-4">
+          <button className="bg-blue-600 hover:bg-blue-700 px-6 py-3 rounded-full font-semibold flex items-center gap-2">
+            View My Work <ExternalLink size={18} />
+          </button>
+        </div>
+      </header>
+
+      {/* Project Gallery with Photos */}
+      <section id="projects" className="py-20 px-6 max-w-6xl mx-auto">
+        <div className="flex items-center gap-4 mb-12">
+          <Camera className="text-blue-500" />
+          <h3 className="text-3xl font-bold">Project Gallery</h3>
+        </div>
+        <div className="grid md:grid-cols-2 gap-10">
+          {projects.map((p, idx) => (
+            <div key={idx} className="group bg-slate-900 rounded-2xl overflow-hidden border border-slate-800 hover:border-blue-500/50 transition-all shadow-2xl">
+              <div className="h-64 bg-slate-800 flex items-center justify-center relative">
+                <p className="text-slate-500 italic">[Project Photo: {p.title}]</p>
+                {/* When deployed, replace with <img src={p.image} /> */}
+              </div>
+              <div className="p-8">
+                <span className="text-blue-500 text-xs font-bold uppercase tracking-widest">{p.tech}</span>
+                <h4 className="text-2xl font-bold mt-2 mb-4">{p.title}</h4>
+                <p className="text-slate-400 mb-6">{p.desc}</p>
+                <div className="flex items-center text-emerald-400 text-sm font-medium">
+                  <Award size={16} className="mr-2" /> {p.impact}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Certifications & Photos Section */}
+      <section id="certs" className="py-20 bg-slate-900/50">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="flex items-center gap-4 mb-12">
+            <FileCheck className="text-emerald-500" />
+            <h3 className="text-3xl font-bold">Verified Expertise</h3>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {certifications.map((cert, idx) => (
+              <div key={idx} className="p-6 bg-slate-950 border border-slate-800 rounded-xl hover:scale-105 transition-transform text-center shadow-lg">
+                 <div className="w-12 h-12 bg-blue-500/10 rounded-full flex items-center justify-center mx-auto mb-4 text-blue-500">
+                    <Award size={24} />
+                 </div>
+                 <p className="font-semibold text-sm">{cert}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Footer / Contact */}
+      <footer id="contact" className="py-20 text-center border-t border-slate-900">
+        <p className="text-slate-500 mb-6">Let's build something innovative together.</p>
+        <div className="flex justify-center gap-8">
+           <a href="mailto:sujithareddy65053@gmail.com" className="text-slate-400 hover:text-white transition"><Mail /></a> [cite: 3]
+           <a href="https://linkedin.com/in/sujitha-syamala-7bbb1a270" className="text-slate-400 hover:text-white transition"><Linkedin /></a> [cite: 3]
+        </div>
+        <p className="mt-12 text-xs text-slate-600">© 2026 Syamala Sujitha. Built for ECE Excellence.</p>
+      </footer>
+    </div>
+  );
+};
+
+export default Portfolio;
